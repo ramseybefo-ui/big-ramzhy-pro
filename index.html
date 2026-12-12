@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BiG RAMZHY PRO - Promote, Connect and Grow">
+  <title>BiG RAMZHY PRO 👹</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#" onclick="showPage('home')">
+    👹 BiG <span>RAMZHY PRO</span>
+  </a>
+  <button class="theme-btn" onclick="toggleTheme()">☀ / 🌙</button>
+</header>
+
+<nav class="navigation">
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('tasks')">Tasks</button>
+  <button onclick="showPage('campaigns')">Campaigns</button>
+  <button onclick="showPage('customer')">Customer</button>
+  <button onclick="showPage('promoter')">Promoter</button>
+  <button onclick="showPage('wallet')">Wallet</button>
+  <button onclick="showPage('admin')">Admin</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <p class="eyebrow">WELCOME TO BIG RAMZHY PRO</p>
+    <h1>Promote. Connect. Grow. 🚀</h1>
+    <p>Discover campaigns, connect with creators and grow through genuine promotional opportunities.</p>
+    <button onclick="showPage('tasks')">Explore Tasks</button>
+    <button class="secondary" onclick="showPage('campaigns')">Create Campaign</button>
+  </div>
+
+  <h2>Available Platforms</h2>
+  <div class="grid">
+    <div class="card"><span>🎵</span><h3>TikTok</h3><b>₦7</b></div>
+    <div class="card"><span>📸</span><h3>Instagram</h3><b>₦7</b></div>
+    <div class="card"><span>📘</span><h3>Facebook</h3><b>₦8</b></div>
+    <div class="card"><span>▶️</span><h3>YouTube</h3><b>₦10</b></div>
+    <div class="card"><span>𝕏</span><h3>Twitter</h3><b>₦7</b></div>
+  </div>
+
+  <h2>How It Works</h2>
+  <div class="card">01 — Create your account.</div>
+  <div class="card">02 — Find promotional campaigns.</div>
+  <div class="card">03 — Complete the campaign requirements.</div>
+  <div class="card">04 — Submit your work for review.</div>
+  <div class="card">05 — Receive approved rewards.</div>
+</section>
+
+<section id="tasks" class="page">
+  <h2>Available Tasks</h2>
+  <p class="muted">Explore promotional opportunities.</p>
+  <div id="task-list"></div>
+</section>
+
+<section id="campaigns" class="page">
+  <h2>Create a Campaign</h2>
+  <p class="muted">Create an opportunity for content creators.</p>
+
+  <form id="campaign-form">
+    <label>Campaign title</label>
+    <input id="campaign-title" required placeholder="Enter campaign title">
+
+    <label>Platform</label>
+    <select id="campaign-platform">
+      <option>TikTok</option>
+      <option>Instagram</option>
+      <option>Facebook</option>
+      <option>YouTube</option>
+      <option>Twitter (X)</option>
+    </select>
+
+    <label>Campaign service</label>
+    <select id="campaign-service">
+      <option>Sponsored content</option>
+      <option>Creator partnership</option>
+      <option>Product review</option>
+      <option>Original video promotion</option>
+    </select>
+
+    <label>Description</label>
+    <textarea id="campaign-description" required placeholder="Explain what creators should do"></textarea>
+
+    <label>Campaign link</label>
+    <input id="campaign-link" type="url" placeholder="https://example.com">
+
+    <label>Campaign budget (₦)</label>
+    <input id="campaign-budget" type="number" min="100" required placeholder="Enter budget">
+
+    <button type="submit">Preview Campaign</button>
+  </form>
+  <div id="campaign-message"></div>
+</section>
+
+<section id="customer" class="page">
+  <h2>Customer Dashboard</h2>
+  <div class="grid">
+    <div class="card"><h3>My Campaigns</h3><b>3</b></div>
+    <div class="card"><h3>Active</h3><b>2</b></div>
+    <div class="card"><h3>Completed</h3><b>1</b></div>
+    <div class="card"><h3>Sample Spending</h3><b>₦1,500</b></div>
+  </div>
+  <button onclick="showPage('campaigns')">Create Campaign</button>
+</section>
+
+<section id="promoter" class="page">
+  <h2>Promoter Dashboard</h2>
+  <div class="grid">
+    <div class="card"><h3>Available Tasks</h3><b>12</b></div>
+    <div class="card"><h3>Completed Tasks</h3><b>5</b></div>
+    <div class="card"><h3>Pending Rewards</h3><b>₦800</b></div>
+    <div class="card"><h3>Sample Earnings</h3><b>₦2,500</b></div>
+  </div>
+  <button onclick="showPage('tasks')">Explore Tasks</button>
+</section>
+
+<section id="wallet" class="page">
+  <h2>My Wallet</h2>
+  <div class="card">
+    <p class="muted">Sample available balance</p>
+    <h1>₦2,500.00</h1>
+  </div>
+  <div class="card">
+    <h3>Transaction History</h3>
+    <p class="muted">No real transactions available.</p>
+  </div>
+</section>
+
+<section id="admin" class="page">
+  <h2>👑 Owner Dashboard</h2>
+  <div class="notice">
+    Demonstration only. This page is not protected by real admin authentication yet.
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Total Users</h3><b>120</b></div>
+    <div class="card"><h3>Promoters</h3><b>85</b></div>
+    <div class="card"><h3>Campaigns</h3><b>32</b></div>
+    <div class="card"><h3>Sample Revenue</h3><b>₦15,000</b></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>👹 BiG RAMZHY PRO</h3>
+  <p>Promote • Connect • Grow.</p>
+  <p>© 2026 BiG RAMZHY PRO</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+<section id="tasks" class="page">
+  <h2>Available Tasks</h2>
+  <p class="muted">Explore promotional opportunities.</p>
+  <div id="task-list"></div>
+</section>
+<section id="tasks" class="page">
+  <h2>Campaign Marketplace</h2>
+  <p class="muted">Discover promotional opportunities and earn rewards.</p>
+
+  <input
+    type="search"
+    id="task-search"
+    placeholder="Search campaigns..."
+  >
+
+  <select id="task-filter">
+    <option value="All">All Platforms</option>
+    <option value="TikTok">TikTok</option>
+    <option value="Instagram">Instagram</option>
+    <option value="Facebook">Facebook</option>
+    <option value="YouTube">YouTube</option>
+    <option value="Twitter (X)">Twitter (X)</option>
+  </select>
+
+  <div class="grid" id="task-list"></div>
+  <p id="no-tasks" class="muted" hidden>No campaigns found.</p>
+</section>
+
+<section id="task-details" class="page">
+  <button class="secondary" onclick="showPage('tasks')">← Back to Campaigns</button>
+
+  <div class="card">
+    <p class="muted" id="detail-platform"></p>
+    <h2 id="detail-title">Campaign title</h2>
+    <p id="detail-description"></p>
+    <h3 id="detail-reward" class="price"></h3>
+
+    <h3>Campaign Instructions</h3>
+    <p id="detail-instructions"></p>
+
+    <div class="notice">
+      Only submit genuine work that follows the campaign requirements.
+    </div>
+
+    <form id="submission-form">
+      <label>Your public content URL</label>
+      <input type="url" id="submission-link"
+        placeholder="https://example.com/your-content" required>
+
+      <label>Short explanation</label>
+      <textarea id="submission-note"
+        placeholder="Explain the work you completed" required></textarea>
+
+      <button type="submit">Submit for Review</button>
+    </form>
+
+    <p id="submission-message"></p>
+  </div>
+</section>
+
+<section id="customer" class="page">
+  <h2>Customer Dashboard</h2>
+  <p>Manage your campaigns from one place.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Total Campaigns</h3>
+      <h2>0</h2>
+      <p>Campaigns created</p>
+    </div>
+
+    <div class="card">
+      <h3>Total Spending</h3>
+      <h2>₦0</h2>
+      <p>Campaign budget used</p>
+    </div>
+
+    <div class="card">
+      <h3>Pending Campaigns</h3>
+      <h2>0</h2>
+      <p>Waiting for review</p>
+    </div>
+  </div>
+
+  <button onclick="showPage('campaigns')">
+    Create New Campaign
+  </button>
+</section>
+
+<section id="promoter" class="page">
+  <h2>Promoter Dashboard</h2>
+  <p>Manage your promotional activities and rewards.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Available Campaigns</h3>
+      <h2>5</h2>
+      <p>Sample campaigns to explore</p>
+    </div>
+
+    <div class="card">
+      <h3>Total Earnings</h3>
+      <h2>₦0</h2>
+      <p>Your demonstration earnings</p>
+    </div>
+
+    <div class="card">
+      <h3>Pending Submissions</h3>
+      <h2>0</h2>
+      <p>Work awaiting review</p>
+    </div>
+  </div>
+
+  <button onclick="showPage('tasks')">
+    Browse Available Campaigns
+  </button>
+
+  <h3>Recent Activities</h3>
+  <div class="card">
+    <p>No activities yet.</p>
+  </div>
+</section>
+
+<section id="admin" class="page">
+  <h2>👑 BiG RAMZHY PRO Admin</h2>
+  <p>Owner Control Centre and Business Analytics</p>
+
+  <div class="notice">
+    Payment model: Promoter pays ₦7, worker earns ₦5,
+    and platform commission is ₦2 per approved campaign task.
+  </div>
+
+  <h3>Business Overview</h3>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Total Promoters</h3>
+      <h2 id="admin-promoters">0</h2>
+      <p>Campaign creators</p>
+    </div>
+
+    <div class="card">
+      <h3>Total Workers</h3>
+      <h2 id="admin-workers">0</h2>
+      <p>Task earners</p>
+    </div>
+
+    <div class="card">
+      <h3>Active Campaigns</h3>
+      <h2 id="admin-campaigns">0</h2>
+      <p>Campaigns running</p>
+    </div>
+
+    <div class="card">
+      <h3>Completed Tasks</h3>
+      <h2 id="admin-completed">0</h2>
+      <p>Approved tasks</p>
+    </div>
+  </div>
+
+  <h3>Financial Analytics</h3>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Promoter Payments</h3>
+      <h2 id="admin-payments">₦0</h2>
+      <p>Total campaign payments</p>
+    </div>
+
+    <div class="card">
+      <h3>Worker Rewards</h3>
+      <h2 id="admin-rewards">₦0</h2>
+      <p>Total task rewards</p>
+    </div>
+
+    <div class="card">
+      <h3>Your Commission</h3>
+      <h2 id="admin-commission">₦0</h2>
+      <p>₦2 per approved task</p>
+    </div>
+
+    <div class="card">
+      <h3>Net Revenue</h3>
+      <h2 id="admin-net">₦0</h2>
+      <p>Before operating expenses</p>
+    </div>
+  </div>
+
+  <h3>Growth Analytics</h3>
+
+  <div class="card">
+    <h3>Business Performance</h3>
+    <p id="growth-status">Waiting for campaign data.</p>
+    <p id="growth-description">
+      Growth information will appear when real records are connected.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Campaign Performance by Platform</h3>
+    <p>TikTok: ₦7 payment | ₦5 reward | ₦2 commission</p>
+    <p>Instagram: ₦7 payment | ₦5 reward | ₦2 commission</p>
+    <p>Facebook: ₦8 payment | ₦5 reward | ₦3 commission</p>
+    <p>YouTube: ₦10 payment | ₦7 reward | ₦3 commission</p>
+    <p>Twitter (X): ₦7 payment | ₦5 reward | ₦2 commission</p>
+  </div>
+
+  <h3>Admin Management</h3>
+
+  <div class="card">
+    <button onclick="showPage('customer')">
+      Customer Dashboard
+    </button>
+
+    <button onclick="showPage('promoter')">
+      Promoter Dashboard
+    </button>
+
+    <button onclick="showPage('campaigns')">
+      Manage Campaigns
+    </button>
+
+    <button onclick="showPage('tasks')">
+      Manage Marketplace
+    </button>
+  </div>
+
+  <p class="muted">
+    Demonstration analytics only. Real payments, verified
+    transactions, historical growth and secure admin access
+    require a backend and database.
+  </p>
+</section>
+<script src="script.js"></script>
+</body>
+</html>

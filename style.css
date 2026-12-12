@@ -1,0 +1,150 @@
+
+// BiG RAMZHY PRO 👹
+// Main website functions
+
+// Switch between website pages
+function showPage(pageName) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const selectedPage = document.getElementById(pageName);
+
+  if (selectedPage) {
+    selectedPage.classList.add("active");
+  }
+
+  window.scrollTo(0, 0);
+}
+
+// Switch between dark and light mode
+function toggleTheme() {
+  document.body.classList.toggle("light");
+
+  const isLight = document.body.classList.contains("light");
+  localStorage.setItem("bigRamzhyTheme", isLight ? "light" : "dark");
+}
+
+// Load saved theme
+if (localStorage.getItem("bigRamzhyTheme") === "light") {
+  document.body.classList.add("light");
+}
+
+// Demo campaign tasks
+const demoTasks = [
+  {
+    title: "TikTok Creator Partnership",
+    platform: "TikTok",
+    reward: 5,
+    description: "Create original sponsored content for a campaign."
+  },
+  {
+    title: "Instagram Sponsored Post",
+    platform: "Instagram",
+    reward: 5,
+    description: "Create an original promotional post."
+  },
+  {
+    title: "Facebook Creator Campaign",
+    platform: "Facebook",
+    reward: 5,
+    description: "Share approved campaign content."
+  },
+  {
+    title: "YouTube Creator Partnership",
+    platform: "YouTube",
+    reward: 7,
+    description: "Create an original sponsored video."
+  },
+  {
+    title: "Twitter (X) Campaign",
+    platform: "Twitter",
+    reward: 5,
+    description: "Create an original campaign post."
+  }
+];
+
+// Display available tasks
+function displayTasks() {
+  const taskList = document.getElementById("task-list");
+
+  if (!taskList) return;
+
+  taskList.innerHTML = "";
+
+  demoTasks.forEach((task, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <h3>${task.title}</h3>
+      <p>Platform: ${task.platform}</p>
+      <p>Demo reward: ₦${task.reward}</p>
+      <p>${task.description}</p>
+      <button onclick="openTask(${index})">View Task</button>
+    `;
+
+    taskList.appendChild(card);
+  });
+}
+
+// Open task details
+function openTask(index) {
+  const task = demoTasks[index];
+
+  if (!task) return;
+
+  const title = document.getElementById("detail-title");
+  const platform = document.getElementById("detail-platform");
+  const reward = document.getElementById("detail-reward");
+  const description = document.getElementById("detail-description");
+
+  if (title) title.textContent = task.title;
+  if (platform) platform.textContent = task.platform;
+  if (reward) reward.textContent = "₦" + task.reward;
+  if (description) description.textContent = task.description;
+
+  showPage("task-details");
+}
+
+// Search tasks
+const taskSearch = document.getElementById("task-search");
+
+if (taskSearch) {
+  taskSearch.addEventListener("input", function () {
+    const searchText = this.value.toLowerCase();
+
+    document.querySelectorAll("#task-list .card").forEach(card => {
+      card.style.display = card.textContent.toLowerCase().includes(searchText)
+        ? ""
+        : "none";
+    });
+  });
+}
+
+// Demo submission form
+const submissionForm = document.getElementById("submission-form");
+
+if (submissionForm) {
+  submissionForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    alert("Your demo submission has been received for review.");
+    submissionForm.reset();
+  });
+}
+
+// Demo campaign creation form
+const campaignForm = document.getElementById("campaign-form");
+
+if (campaignForm) {
+  campaignForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    alert("Your demo campaign has been submitted.");
+    campaignForm.reset();
+  });
+}
+
+// Start the task display
+displayTasks();
+
+console.log("BiG RAMZHY PRO is ready!");
